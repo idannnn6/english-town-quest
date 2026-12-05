@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="screen-orientation" content="landscape" />
+  <title>English Town Quest</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Landscape Rotate Prompt if held vertically -->
+  <div id="rotate-overlay" class="rotate-overlay hidden">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱🔄</div>
+      <h2>Turn Your Device Sideways!</h2>
+      <p>Play in Landscape mode for the full town experience.</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: HOME / CHARACTER SELECT -->
+  <section id="screen-home" class="screen active">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+
+    <header class="home-header">
+      <div class="logo-badge">
+        <span class="logo-star">⭐</span>
+        <h1>ENGLISH TOWN QUEST</h1>
+        <span class="logo-sub">5th Grade Interactive World</span>
+      </div>
+      <div class="top-controls">
+        <button id="btn-mute-home" class="icon-btn" title="Toggle Sound">🔊</button>
+        <button id="btn-wordbook-home" class="pill-btn yellow-btn">📖 Word Book (<span id="word-count-home">0</span>)</button>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <div class="char-select-panel">
+        <h2>Choose Your Explorer!</h2>
+        <div id="character-cards" class="character-cards"></div>
+      </div>
+
+      <div class="home-actions">
+        <div class="progress-summary-card">
+          <div class="stat-pill">⭐ Stars: <strong id="home-stars">0</strong> / 15</div>
+          <div class="stat-pill">🏆 Levels: <strong id="home-levels">1</strong> / 5</div>
+          <div class="stat-pill">🏷️ Stickers: <strong id="home-stickers">0</strong> / 35</div>
+        </div>
+        <button id="btn-play-town" class="big-play-btn">▶ ENTER TOWN</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- SCREEN 2: CITY MAP -->
+  <section id="screen-map" class="screen">
+    <header class="hud-bar">
+      <div class="hud-left">
+        <button id="btn-back-home" class="pill-btn white-btn">🏠 Home</button>
+        <div class="active-player-chip">
+          <div id="map-player-avatar" class="mini-avatar"></div>
+          <span id="map-player-name">Maya</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <h2 class="map-title">🗺️ Sunnyville Map</h2>
+      </div>
+      <div class="hud-right">
+        <div class="star-counter">⭐ <span id="map-stars">0</span>/15</div>
+        <button id="btn-wordbook-map" class="pill-btn yellow-btn">📖 Word Book</button>
+        <button id="btn-mute-map" class="icon-btn">🔊</button>
+      </div>
+    </header>
+
+    <main class="map-canvas">
+      <svg class="map-roads" viewBox="0 0 1000 450" preserveAspectRatio="none">
+        <path d="M 120 310 Q 250 160 330 230 T 520 270 T 720 190 T 880 260" fill="none" stroke="#ffd166" stroke-width="26" stroke-linecap="round" stroke-dasharray="1 0" />
+        <path d="M 120 310 Q 250 160 330 230 T 520 270 T 720 190 T 880 260" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="18 18" stroke-linecap="round" />
+      </svg>
+
+      <div id="map-buildings" class="map-buildings"></div>
+    </main>
+  </section>
+
+  <!-- SCREEN 3: GAMEPLAY SCENE -->
+  <section id="screen-game" class="screen">
+    <header class="game-hud">
+      <div class="hud-left">
+        <button id="btn-exit-level" class="pill-btn white-btn">🗺️ Map</button>
+        <div class="level-badge" id="game-level-title">Level 1: Bedroom</div>
+      </div>
+
+      <!-- Speech Bubble Task Prompt -->
+      <div class="task-bubble-container">
+        <button id="btn-speak-task" class="speak-btn" title="Listen">🔊</button>
+        <div class="task-text-box">
+          <div class="task-step-indicator">Task <span id="task-current-num">1</span> of <span id="task-total-num">7</span></div>
+          <p id="task-prompt-text">Loading task...</p>
+          <p id="task-hint-text" class="hint-text hidden"></p>
+        </div>
+        <button id="btn-hint" class="hint-btn" title="Need a Hint?">💡 Hint</button>
+      </div>
+
+      <div class="hud-right">
+        <div class="task-dots" id="task-progress-dots"></div>
+        <button id="btn-mute-game" class="icon-btn">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Toca-Style Room Stage -->
+    <main id="game-stage" class="game-stage">
+      <div id="scene-background" class="scene-background"></div>
+
+      <!-- Interactive Drop Zones inside the room -->
+      <div id="scene-zones" class="scene-zones"></div>
+
+      <!-- Main Character & Scene Friend on Stage -->
+      <div id="stage-characters" class="stage-characters"></div>
+
+      <!-- Draggable / Tappable Items Tray & Room Props -->
+      <div id="scene-items" class="scene-items"></div>
+
+      <!-- Action Check / Submit Button for multi-item tasks -->
+      <div id="stage-action-bar" class="stage-action-bar hidden">
+        <button id="btn-clear-zone" class="pill-btn coral-btn">🔄 Reset Tray</button>
+        <button id="btn-check-answer" class="pill-btn green-btn">✅ Check Order!</button>
+      </div>
+
+      <!-- Feedback Toast Overlay -->
+      <div id="feedback-banner" class="feedback-banner hidden"></div>
+    </main>
+  </section>
+
+  <!-- MODAL: LEVEL COMPLETE -->
+  <div id="modal-level-complete" class="modal hidden">
+    <div class="modal-card celebration-card">
+      <div class="confetti-burst">🎉🌟🎊</div>
+      <h2 id="complete-title">Awesome Job!</h2>
+      <p id="complete-subtitle">You mastered all 7 tasks in the Bedroom!</p>
+      <div class="earned-stars-row">⭐⭐⭐</div>
+      <div class="unlocked-words-preview" id="complete-words-list"></div>
+      <div class="modal-buttons">
+        <button id="btn-replay-level" class="pill-btn yellow-btn">🔁 Play Again</button>
+        <button id="btn-next-map" class="pill-btn green-btn">🗺️ Continue to Map</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WORD & STICKER BOOK -->
+  <div id="modal-wordbook" class="modal hidden">
+    <div class="modal-card wordbook-card">
+      <div class="modal-header">
+        <h2>📖 My English Word & Sticker Book</h2>
+        <button id="btn-close-wordbook" class="icon-btn close-btn">✖</button>
+      </div>
+      <p class="wordbook-desc">Tap any unlocked word card to hear how it sounds!</p>
+      <div id="wordbook-grid" class="wordbook-grid"></div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
